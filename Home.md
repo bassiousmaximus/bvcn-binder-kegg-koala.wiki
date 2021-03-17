@@ -18,7 +18,7 @@ As before, we will get everyone on board with the proper software and data for t
 
 # Binder
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://gesis.mybinder.org/binder/v2/gh/bassiousmaximus/bvcn-binder-gtotree/master?urlpath=lab)<br />
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/bassiousmaximus/bvcn-binder-kegg-koala/master?urlpath=lab)<br />
 Just click the launch/binder icon and enter a fully-functional UNIX working environment! When ready, click on the $_Terminal icon to start a terminal window. This is your work environment, as before 💻  
 
 
