@@ -1,0 +1,212 @@
+# Welcome back to the GCBS 5086 Wikipage
+
+## Business for today *March 18th, 2021*<br />
+i) Metabolic pathway predictions for Genomes <br />
+ii) Metabolic pathway predictions for Metagenomes/Metatranscriptomes <br />
+iii) Virome analysis using AI <br />
+iv) Bring it all together...<br />
+v) Project data repositories and ideas
+
+All questions regarding this work can be directed to:  
+
+**Gustavo A. Ramírez**<br />
+email: ramirezg@westernu.edu<br />
+Twitter: @zombiephylotype<br />
+https://orcid.org/0000-0001-8122-4898 <br />
+
+As before, we will get everyone on board with the proper software and data for today via binder! <br />
+
+# Binder
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://gesis.mybinder.org/binder/v2/gh/bassiousmaximus/bvcn-binder-gtotree/master?urlpath=lab)<br />
+Just click the launch/binder icon and enter a fully-functional UNIX working environment! When ready, click on the $_Terminal icon to start a terminal window. This is your work environment, as before 💻  
+
+
+## 1. KEGG Decoder!
+
+
+<details>
+<summary> Predicting metabolic potential with genomic data! </summary>
+<br>
+Understanding the process: Initial files and key steps: 
+<br><br>
+
+to enter the directory, type the following command.
+```{!, cache=TRUE}
+ls
+cd BLAST
+ls
+```
+
+In this directory you will see two other directories titled "Genome" and "Metagenome" and a single document containing a recA nucleic acid sequence. <br />
+
+To have a look at the recA.fasta file try this:
+
+```{!}
+less recA.fasta
+```
+Note: press the lowercase letter "q" on your keyboard to exit the "less" view...
+
+We will look for this gene in the genome and metagenome stored in the other folders!<br />
+So, lets place a copy of this file (recA.fasta) into each one of those directories as follows:
+
+```{!}
+cp recA.fasta Genome
+cp recA.fasta Metagenome
+```
+# Using BLAST to find a gene within a Genome
+Now, navigate into the **Genome** directory to BLAST the recA gene against a complete genome: 
+
+```{!}
+cd Genome
+ls
+```
+You should see two files here: "bin40.fasta", a genome of a Gamma-proteobacterium that is a marine Sponge symbiont  :ocean: :microbe: , and "recA.fasta" which we copied over in the last step!<br />
+
+Now, build a BLAST database:
+
+```{!}
+makeblastdb -in bin40.fasta -dbtype nucl -out Gdb -max_file_sz 100000000 -parse_seqids
+```
+-That was fast!<br />
+
+Let's have a look at the output: <br />
+```{!}
+ls
+```
+Note that the "database" is split into different files that all start with "Gdb."
+
+Next, we can finally execute the BLAST command! <br />
+(which blast algorithm and why?)... <br />
+
+Also, this is you most complex command thus far. What do you think the options mean?
+
+```{!}
+tblastx -query recA.fasta -db Gdb -evalue 1e-60 -max_target_seqs 50 -outfmt "6 qseqid sseqid qlen length pident evalue bitscore qstart qend sstart send" -out GBlast_RecA.txt
+```
+The output is stored here: GBlast_RecA.txt <br />
+
+Let's have a look:
+```{!}
+ls
+less GBlast_RecA.txt
+```
+Note: pressing lowecase "q" will get you out of view mode.
+
+To interpret the output, we have to recall this: <br />
+
+qseqid sseqid qlen length **pident** **evalue** bitscore qstart qend sstart send<br />
+
+which matches to this:
+MG194538.1 gb|MPMQ01000015.1| 618 206 **76.214 1.98e-96** 346 1 618 24238 2362<br />
+
+**Final interpretation**: A RecA homologue is present in this genome!<br />
+
+
+# Using BLAST to find a gene within a Metagenome <br />
+
+Let's go back to the home directory with:
+
+```{!}
+cd 
+```
+Look around [ie: "list" (ls) the contents]:
+```{!}
+ls
+```
+Now, navigate into the **Metagenome** directory to within the BLAST directory as before: <br />
+
+Can be done in one step: 
+
+```{!}
+cd BLAST/Metagenome/
+```
+
+or two steps:
+
+```{!}
+cd BLAST
+cd Metagenome
+```
+
+List the contents:
+```{!}
+ls
+```
+You should see two files here: "ChickenGutMG.fasta", sequences for all the DNA collected from chicken ceca, and "recA.fasta" which we copied over earlier! :chicken: <br />
+
+Now, build a BLAST database, as before:<br />
+
+Note: Keep in mind what changes below (input file name & your db's prefix):
+
+```{!}
+makeblastdb -in ChickenGutMG.fasta -dbtype nucl -out MGdb -max_file_sz 100000000 -parse_seqids
+```
+
+-That was fast! (It almost always is, else, why use a computer... lol) <br />
+
+Please note we that, for human-reader purposes, we changed the db's to MGdb for "MetaGenome". <br />
+
+have a look:
+```{!}
+ls
+```
+
+Moving on to the alignment(s):<br />
+
+Take a second to understand what's changed this time around...
+
+```{!}
+tblastx -query recA.fasta -db MGdb -evalue 1e-60 -max_target_seqs 50 -outfmt "6 qseqid sseqid qlen length pident evalue bitscore qstart qend sstart send" -out MGBlast_RecA.txt
+```
+Cool! - do we see an output file?:
+
+```{!}
+ls
+```
+There it is!<br />
+
+Let's have a inside look:
+
+```{!}
+less MGBlast_RecA.txt
+```
+
+How many homologues do we have significant alignments against?<br />
+
+Given that we are working with a metagenome, does this result make sense?<br />
+
+Note: press "q" to exit view mode. <br />
+
+Clear your screen if you haven't already...
+
+```{!}
+clear
+```
+And... remember, all of your activity during the session is stored and may be accessed as follows:
+
+
+```{!}
+history
+```
+and cleared again...
+
+```{!}
+clear
+```
+
+**Final interpretation**: A RecA homologues are present in this metagenome!<br />
+
+
+
+# Takehome points: <br />
+i) Blast is easy to use in a command line format!<br />
+ii) Just make a db and execute the command. <br />
+iii) Today we only BLASTed a single gene but this can also be done with a library of genes. This is particularly useful when the query sequences are gene markers for known functions/metabolism (eg: methanogenesis, photosynthesis, antimicrobial resistance, etc.)! <br />
+iv) Your custom db can be anything you want.<br />
+v) Gold mine for very specific hypothesis generation and testing, as we'll further discuss briefly. <br />
+
+
+
+</pre>
+</details>
