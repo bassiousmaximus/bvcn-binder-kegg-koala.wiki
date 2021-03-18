@@ -67,8 +67,9 @@ FASTA means that a line contains ">" followed by a "name" followed by a return a
 
 Examples:<br />
 .fasta or .fa file:<br />
-\&gt;\ Seq1<br />
+\&gt Seq1<br />
 ATGCCCCAAT<br />
+&rsaquo;
 $>$Seq2<br />
 GGGCCTAAA<br />
 
