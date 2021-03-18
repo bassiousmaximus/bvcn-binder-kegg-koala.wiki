@@ -145,13 +145,11 @@ The sole exception is the MAG file: Alpha_MAG_56.fasta. (why you ask?: I didn't 
 
 
 # Takehome points: <br />
-i) Blast is easy to use in a command line format!<br />
-ii) Just make a db and execute the command. <br />
-iii) Today we only BLASTed a single gene but this can also be done with a library of genes. This is particularly useful when the query sequences are gene markers for known functions/metabolism (eg: methanogenesis, photosynthesis, antimicrobial resistance, etc.)! <br />
-iv) Your custom db can be anything you want.<br />
-v) Gold mine for very specific hypothesis generation and testing, as we'll further discuss briefly. <br />
-
-
+To annotate a genome/MG/MT and eventually predict metabolic pathways with KEGG decoder you will need to: 
+i) Take the DNA file (.fasta) and predict proteins using prodigal/prokka <br />
+ii) Take the predicted AA file (.faa) and submit it to KEGG Koala <br />
+iii) Get the Koala annotations (.txt) and use as input for KEGG decoder <br />
+iv) Get a cool KEGG decoder pathway completion heat map and enjoy! 🤓 
 
 </pre>
 </details>
