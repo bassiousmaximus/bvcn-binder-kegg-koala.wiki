@@ -392,3 +392,44 @@ This is getting easy, right? <br />
 
 </pre>
 </details>
+
+
+
+
+
+
+## 5. KEGG decoder: Genetic potential vs. activity in animal gut
+
+<details>
+<summary> Let's explore what can happen (metagenome) vs. what happens (metatranscriptome) in marine sponges 🌊 🧽 ! </summary>
+<br>
+
+Let's first move to the correct directory:
+```{!, cache=TRUE}
+cd /home/jovyan/GCBS_data/KEGGdecoData/Sponge_MG_MT
+ls
+```
+Short hand notation now... (Let's see how this goes): <br />
+
+Next: Combine the sponge microbiome metagenome and metatranscriptome Ghost Koala output files: <br />
+
+```{!, cache=TRUE}
+cat *koala.txt > Sponge_MG_MT_combo.koala.txt
+ls -lht
+```
+Size seems right!
+
+Run KEGGdecoder!
+```{!, cache=TRUE}
+KEGG-decoder -i Sponge_MG_MT_combo.koala.txt -o Sponge_MG_MT_KEGGdecoder -v static
+```
+
+Download .sgv file as before and inpect!
+(heads up- check the directory listed in the top left if you don't see your file: Directory of the terminal screen and downloads work independently!). 
+
+
+# Takehome points (summary): <br />
+Wow, this is easy! <br />
+
+</pre>
+</details>
