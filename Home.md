@@ -351,3 +351,44 @@ iii) use the .txt file to run KEGG decoder- That's it! 😉
 
 </pre>
 </details>
+
+
+
+
+
+
+## 4. KEGG decoder: Environmental Metagenomes
+
+<details>
+<summary> Let's explore metabolisms across ocean basins! </summary>
+<br>
+
+Let's first move to the correct directory:
+```{!, cache=TRUE}
+cd /home/jovyan/GCBS_data/KEGGdecoData/Ocean_MGs
+ls
+```
+Short hand notation now... (Let's see how this goes): <br />
+
+Next: Combine the three Ocean GhostKoala output files <br />
+
+```{!, cache=TRUE}
+cat *koala.txt > OceanCombo.koala.txt
+ls -lht
+```
+Size seems right!
+
+Run KEGGdecoder!
+```{!, cache=TRUE}
+KEGG-decoder -i OceanCombo.koala.txt -o OceanComboKEGGdecoder -v static
+```
+
+Download .sgv file as before and inpect!
+(heads up- check the directory listed in the top left if you don't see your file: Directory of the terminal screen and downloads work independently!). 
+
+
+# Takehome points (summary): <br />
+This is getting easy, right? <br />
+
+</pre>
+</details>
