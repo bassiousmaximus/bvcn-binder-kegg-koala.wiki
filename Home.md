@@ -282,7 +282,7 @@ cd PROKKA_03182021
 ls
 
 ```
-Download this PROKKA_03182021.faa file to an easily accessible place in your computer by clicking on the folder icon on the top left of your bider screen, click navigating to the MAGs directory and downloading (hover, right click, for download option!). <br />
+Download this PROKKA_03182021.faa file to an easily accessible place in your computer by clicking on the folder icon on the top left of your binder screen, click navigating to the MAGs directory and downloading (hover, right click, for download option!). <br />
 
 **Next:** <br />
 i) Open a browser window with the following link: https://www.kegg.jp/ghostkoala/<br />
@@ -337,7 +337,7 @@ Again, from the top left folder icon, hover over the Alpha_MAG_56.Koala.svg file
 
 Great job!<br />
 
-You have now annotated a all genes in a genome and, by organizing the data at the level of metabolism in KEGG, you can now assess the genetic potential for various metabolic activities by this microbe!!! 👩🏽‍🔬 🧪 🧬 💻  - That's Science!
+You have now annotated all genes in a metagenome assembled genome and, by organizing the data at the level of metabolism in KEGG, you can now assess the genetic potential for various metabolic activities by this microbe!!! 👩🏽‍🔬 🧪 🧬 💻  - That's Science!
 
 
 
