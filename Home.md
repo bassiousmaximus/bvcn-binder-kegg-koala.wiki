@@ -73,17 +73,34 @@ ATGCCCCAAT<br />
 &gt; Seq2<br />
 GGGCCTAAA<br />
 
+Have a look at one file of each fasta extension type:<br />
+
 
 ```{!}
-cp recA.fasta Genome
-cp recA.fasta Metagenome
+head Alpha_MAG_56.fasta
+head ArabianSea_subMG.faa
 ```
-# Using BLAST to find a gene within a Genome
-Now, navigate into the **Genome** directory to BLAST the recA gene against a complete genome: 
+
+**Bonus**: Look at the top lines of all .faa files using a wild card!:<br />
 
 ```{!}
-cd Genome
-ls
+head *.faa
+```
+Don't forget to clear your screen as needed:<br />
+
+```{!}
+clear
+```
+
+Also, if you decide to view with "less", pressing the "q" key will get you out of viewer mode! <br />
+
+# Making new directories
+Make the following new directories (mkdir command): 
+
+```{!}
+mkdir MAGs
+mkdir MG
+mkdir Paired_MG_MT
 ```
 You should see two files here: "bin40.fasta", a genome of a Gamma-proteobacterium that is a marine Sponge symbiont  :ocean: :microbe: , and "recA.fasta" which we copied over in the last step!<br />
 
