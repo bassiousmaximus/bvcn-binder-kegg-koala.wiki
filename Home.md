@@ -70,6 +70,8 @@ Examples:<br />
 \003E Seq1<br />
 ATGCCCCAAT<br />
 
+&gt;
+
 \003E Seq2<br />
 GGGCCTAAA<br />
 
