@@ -273,7 +273,7 @@ prokka Alpha_MAG_56.fasta
 
 Let's talk about prokka: <br />
 This programs runs "prodigal" and predicts proteins by finding ORFs in your sequence data. <br />
-The ORFs are than aligned (BLAST) against a library of genes with known functions and your ORFs get "annotated" according... <br />
+The ORFs are than aligned (BLAST) against a library of genes with known functions and your ORFs get "annotated" accordingly... <br />
 
 Eventually, we will prokka generates many cool files, all stored within a newly generated folder called PROKKA_date, but, importantly for us, it generates a .faa file.<br />
 
