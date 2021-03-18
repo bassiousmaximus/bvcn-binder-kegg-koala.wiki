@@ -39,14 +39,23 @@ cd GCBS_data/
 ls
 ```
 
-In this directory you will see two other directories titled "Genome" and "Metagenome" and a single document containing a recA nucleic acid sequence. <br />
+Here you should have the following items: KEGGdecoData,  seq_length.py, summary_stats.sh. <br />
+One is a directory and two are "scripts" or files containing executable code. <br />
+The code in seq_length.py and summary_stats.sh, is written in the python and shell languages, respectively. <br />
 
-To have a look at the recA.fasta file try this:
+For now let's ignore the executables (programs) and change directories into the KEGGdecoData directory and list the contents as follows: <br />
 
 ```{!}
-less recA.fasta
+cd KEGGdecoData/
+ls
 ```
-Note: press the lowercase letter "q" on your keyboard to exit the "less" view...
+Here, we see a total of 15 files. You can explicitly count the items in a directory using the code below!: <br />
+This command uses a "pipe", ie: combines two commands: ls = list stuff [and then "|"] wc -  =  count the lines. <br />
+
+```{!}
+ls | wc -l
+```
+
 
 We will look for this gene in the genome and metagenome stored in the other folders!<br />
 So, lets place a copy of this file (recA.fasta) into each one of those directories as follows:
