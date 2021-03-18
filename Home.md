@@ -219,8 +219,8 @@ This command will print the length of each of the 102 sequences in Alpha_MAG_56.
 ```{!, cache=TRUE}
 python3 seq_length.py Alpha_MAG_56.fasta
 ```
-note that the output is not stored (written to a file) but it is just regurgitated by python to the screen and we only have human eyes 😞!<br />
-Fortunately, we can use stats 😄!<br />
+note that the output is not stored (written to a file) but it is just regurgitated by python to the screen and we only have human eyes 😞 !<br />
+Fortunately, we can use stats 😄 !<br />
 
 Run the following code: <br />
 
@@ -229,18 +229,13 @@ python3 seq_length.py Alpha_MAG_56.fasta | cut -f 2 | summary_stats.sh
 ```
 our regurgitated sequence lengths have been separated from into a single numerical column, away from their names [cut -f2], and summarized by summary_stats.sh! 
 
-# Important points here!: <br />
+*March17_22:00: there is a bug in awk version (mawk?)... trouble shoot tomorrow.<br />
 
-1) Every "metagenome file" here is actually predicted proteins from the metagenome rather than genes. <br />
+Students: In the mean time get your own stats (sequence: count (n), length: median, min, max, etc) using this file: Length_of_each_seq.txt, generated as follows: <br />
 
-The sole exception is the MAG file: Alpha_MAG_56.fasta. (why you ask?: I didn't know how much data I could pre-load to binder, that is, adding the nucleotide fasta (largest files) and  amino acid fasta eats up storage space quickly!). Just know that for every AA file there is also a nucleic acid file from which the proteins were predicted!<br />
-
-2) Predicted protein files (.faa) are the input for KEGG annotation using a KOALA (examples coming up!). <br />
-
-**Now, for the MAG nucleotide file (Alpha_MAG_56.fasta), we will generate the AA file (.faa) and get annotations using KEGG Ghost Koala from scratch!** <br />
-
-# BIG PICTURE HERE: The annotation files for each metagenome (.txt files) are what we need to run KEGGdecoder!!!! <br />
-
+```{!, cache=TRUE}
+python3 seq_length.py Alpha_MAG_56.fasta | cut -f 2 > Length_of_each_seq.txt
+```
 
 # Takehome points: <br />
 To annotate a genome/MG/MT and eventually predict metabolic pathways with KEGG decoder you will need to: <br />
