@@ -430,7 +430,9 @@ Download .sgv file as before and inpect!
 
 # Takehome points (summary): <br />
 Wow, this is easy! <br />
-Now, let's think a bit about the science here and start talking about projects! 
+Now, let's think a bit about the science here and start talking about projects! <br />
+
+Back to my ppt presentation... 
 
 </pre>
 </details>
