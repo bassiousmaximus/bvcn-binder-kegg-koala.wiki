@@ -398,7 +398,7 @@ This is getting easy, right? <br />
 
 
 
-## 5. KEGG decoder: Genetic potential vs. activity in animal gut
+## 5. KEGG decoder: Genetic potential vs. activity in the most ancient animal gut
 
 <details>
 <summary> Let's explore what can happen (metagenome) vs. what happens (metatranscriptome) in marine sponges 🌊 🧽 ! </summary>
