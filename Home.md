@@ -58,10 +58,12 @@ ls | wc -l
 Anyhow, here we see the following: **15 files that either end with .txt, .faa, or .fasta** <br />
 
 FYI: .faa, .fa, .fasta are common extension for the FASTA file type (we've seen this before!) <br />
-FASTA mean that a line contains ">" followed by a "name" followed by a return and a second line contains the sequence of nucleotides or proteins! <br />
-.fasta [also often written with an .fa extension (as opposed to .faa)] files contain nucleic acid sequences.<br />
-.faa files contain amino acid sequences. <br />
 
+FASTA mean that a line contains ">" followed by a "name" followed by a return and a second line contains the sequence of nucleotides or proteins! <br />
+
+.fasta [also often written with an .fa extension (as opposed to .faa)] files contain nucleic acid sequences.<br />
+
+.faa files contain amino acid sequences. <br />
 
 ```{!}
 cp recA.fasta Genome
