@@ -145,7 +145,7 @@ The sole exception is the MAG file: Alpha_MAG_56.fasta. (why you ask?: I didn't 
 
 
 # Takehome points: <br />
-To annotate a genome/MG/MT and eventually predict metabolic pathways with KEGG decoder you will need to: 
+To annotate a genome/MG/MT and eventually predict metabolic pathways with KEGG decoder you will need to: <br />
 i) Take the DNA file (.fasta) and predict proteins using prodigal/prokka <br />
 ii) Take the predicted AA file (.faa) and submit it to KEGG Koala <br />
 iii) Get the Koala annotations (.txt) and use as input for KEGG decoder <br />
