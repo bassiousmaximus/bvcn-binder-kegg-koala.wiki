@@ -139,7 +139,9 @@ The sole exception is the MAG file: Alpha_MAG_56.fasta. (why you ask?: I didn't 
 
 2) Predicted protein files (.faa) are the input for KEGG annotation using a KOALA (examples coming up!). <br />
 
-# Now, for the MAG nucleotide file (Alpha_MAG_56.fasta), we will generate the AA file (.faa) and get annotations using KEGG Ghost Koala from scratch! BIG PICTURE HERE: THE ANNOTATION FILE FOR EACH MG (.txt files) ARE WHAT WE NEED TO RUN PATHWAY PREDICTION USING KEGG DECODER!!!! <br />
+**Now, for the MAG nucleotide file (Alpha_MAG_56.fasta), we will generate the AA file (.faa) and get annotations using KEGG Ghost Koala from scratch!** <br />
+
+#BIG PICTURE HERE: THE ANNOTATION FILE FOR EACH MG (.txt files) ARE WHAT WE NEED TO RUN PATHWAY PREDICTION USING KEGG DECODER!!!! <br />
 
 
 
