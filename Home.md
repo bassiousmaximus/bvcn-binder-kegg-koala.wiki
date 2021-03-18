@@ -284,7 +284,7 @@ ls
 ```
 Download this PROKKA_03182021.faa file to an easily accessible place in your computer by clicking on the folder icon on the top left of your bider screen, click navigating to the MAGs directory and downloading (hover, right click, for download option!). <br />
 
-Next: 
+**Next:** <br />
 i) Open a browser window with the following link: https://www.kegg.jp/ghostkoala/<br />
 ii) Click on the Choose File upload option. <br />
 iii) Select the .faa file downloaded to your computer. <br />
@@ -343,7 +343,7 @@ You have now annotated a all genes in a genome and, by organizing the data at th
 
 
 # Takehome points (summary): <br />
-Metabolic pathways from scratch: 
+Metabolic pathways from scratch: <br />
 i) use prokka to generate AA from nucleotide seqs <br />
 ii) upload .faa file to GhostKoala (binder --> your computer --> GhostKoala --> email --> Results (rename.txt) --> binder).
 iii) use the .txt file to run KEGG decoder- That's it! 😉 
