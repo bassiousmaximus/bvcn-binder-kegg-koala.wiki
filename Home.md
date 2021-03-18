@@ -1,11 +1,12 @@
 # Welcome back to the GCBS 5086 Wikipage
 
 ## Business for today *March 18th, 2021*<br />
-i) Metabolic pathway predictions for Genomes <br />
-ii) Metabolic pathway predictions for Metagenomes/Metatranscriptomes <br />
-iii) Virome analysis using AI <br />
-iv) Bring it all together...<br />
-v) Project data repositories and ideas
+i) File/directory organization <br />
+ii) Generating seq file summaries using python scripts <br />
+iii) KEGG decoder “from the top”-Genomes <br />
+iv) KEGG decoder: Environmental Metagenomes <br />
+v) KEGG decoder: Genetic potential vs. activity in animal gut<br />
+vi) LET'S TALK ABOUT POTENTIAL PROJECTS.
 
 All questions regarding this work can be directed to:  
 
