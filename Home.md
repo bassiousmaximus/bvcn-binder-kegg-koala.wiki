@@ -141,7 +141,7 @@ The sole exception is the MAG file: Alpha_MAG_56.fasta. (why you ask?: I didn't 
 
 **Now, for the MAG nucleotide file (Alpha_MAG_56.fasta), we will generate the AA file (.faa) and get annotations using KEGG Ghost Koala from scratch!** <br />
 
-# BIG PICTURE HERE: THE ANNOTATION FILE FOR EACH MG (.txt files) ARE WHAT WE NEED TO RUN PATHWAY PREDICTION USING KEGG DECODER!!!! <br />
+# BIG PICTURE HERE: The annotation files for each metagenome (.txt files) are what we need to run KEGGdecoder!!!! <br />
 
 
 # Takehome points: <br />
