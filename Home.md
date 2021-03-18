@@ -170,10 +170,25 @@ iv) Get a cool KEGG decoder pathway completion heat map and enjoy! 🤓
 To generate some basic stats on your fasta files do the following: 
 <br><br>
 
-to enter the directory, type the following command.
+Let's copy (cp) both summary scripts found in the GCBS_data directory (/home/jovyan/GCBS_data) to the MAGs folder, where the metagenome assembled genome (Alpha_MAG_56.fasta) that we are analyzing next resides!:<br />
+
+First let's move to the MAGs directory (just in case you aren't there already): <br />
+
+
 ```{!, cache=TRUE}
-ls
-cd GCBS_data/
+cd /home/jovyan/GCBS_data/KEGGdecoData/MAGs
+
+```
+
+Then, cp each file, by providing the path, to your current directory ( .) as follows:<br />
+
+```{!, cache=TRUE}
+cp /home/jovyan/GCBS_data/seq_length.py .
+cp /home/jovyan/GCBS_data/summary_stats.sh .
+```
+List the contents of the directory and both files (.sh and .py) should be here now!
+
+```{!, cache=TRUE}
 ls
 ```
 
