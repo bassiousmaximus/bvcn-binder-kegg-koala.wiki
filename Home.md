@@ -22,7 +22,7 @@ As before, we will get everyone on board with the proper software and data for t
 Just click the launch/binder icon and enter a fully-functional UNIX working environment! When ready, click on the $_Terminal icon to start a terminal window. This is your work environment, as before 💻  
 
 
-## 1. KEGG Decoder!
+## 1. Let's get organized!
 
 
 <details>
