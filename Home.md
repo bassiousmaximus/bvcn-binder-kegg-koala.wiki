@@ -49,16 +49,18 @@ For now let's ignore the executables (programs) and change directories into the 
 cd KEGGdecoData/
 ls
 ```
-Here, we see a total of 15 files. You can explicitly count the items in a directory using the code below!: <br />
+Here, we see a total of 15 files. Side note: You can explicitly count the items in a directory using the code below!: <br />
 This command uses a "pipe", ie: combines two commands: ls = list stuff [and then "|"] wc -  =  count the lines. <br />
 
 ```{!}
 ls | wc -l
 ```
+Anyhow, here we see the following: 15 files that either end with .txt, .faa, or .fasta <br />
+FYI: .faa, .fa, .fasta are common extension for the FASTA file type (we've seen this before!) <br />
+FASTA mean that a line contains ">" followed by a "name" followed by a return and a second line contains the sequence of nucleotides or proteins! <br />
+.fasta [also often written with an .fa extension (as opposed to .faa)] files contain nucleic acid sequences.<br />
+.faa files contain amino acid sequences. <br />
 
-
-We will look for this gene in the genome and metagenome stored in the other folders!<br />
-So, lets place a copy of this file (recA.fasta) into each one of those directories as follows:
 
 ```{!}
 cp recA.fasta Genome
