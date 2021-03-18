@@ -257,78 +257,96 @@ i) You are now fully capable of providing a description of your initial sequence
 <summary> DNA--> Protein ---> Annotation ---> KEGGdecoder summary, let's do this! </summary>
 <br>
 
-
-<br><br>
-
 Let's copy (cp) both summary scripts found in the GCBS_data directory (/home/jovyan/GCBS_data) to the MAGs folder, where the metagenome assembled genome (Alpha_MAG_56.fasta) that we are analyzing next resides!:<br />
 
 First let's move to the MAGs directory (just in case you aren't there already): <br />
 
+```{!, cache=TRUE}
+cd /home/jovyan/GCBS_data/KEGGdecoData/MAGs
+```
+
+Run the following command and take a break... It will take ~15-20mins!<br />
+
+```{!, cache=TRUE}
+prokka Alpha_MAG_56.fasta
+```
+
+Let's talk about prokka: <br />
+This programs runs "prodigal" and predicts proteins by finding ORFs in your sequence data. <br />
+The ORFs are than aligned (BLAST) against a library of genes with known functions and your ORFs get "annotated" according... <br />
+
+Eventually, we will prokka generates many cool files, all stored within a newly generated folder called PROKKA_date, but, importantly for us, it generates a .faa file.<br />
+
+```{!, cache=TRUE}
+cd PROKKA_03182021
+ls
+
+```
+Download this PROKKA_03182021.faa file to an easily accessible place in your computer by clicking on the folder icon on the top left of your bider screen, click navigating to the MAGs directory and downloading (hover, right click, for download option!). <br />
+
+Next: 
+i) Open a browser window with the following link: https://www.kegg.jp/ghostkoala/<br />
+ii) Click on the Choose File upload option. <br />
+iii) Select the .faa file downloaded to your computer. <br />
+iv) Enter an email address<br />
+v) Click request confirmation<br />
+vi) **Important**, go to that email and click on the "Submit Link" and ensure that you get a "Request submitted confirmation"!<br />
+vii) Wait ~5-10 mins... You will be emailed with a link to your results!<br />
+viii) click the results link - DATA! yeeeeaaaahhhh!<br />
+xi) Download annotation data (save as: "Alpha_MAG_56.Koala.txt" or something like that!), where you can see it! <br />
+x) On you instance, navigate on the **side panel**, with the folder icon, to the the MAGs directory: /.../KEGGdecoData/MAGs/<br />
+xi) Click the "up arrow" to Upload... Select Alpha_MAG_56.Koala.txt from your computer <br />
+xii) DONE WITH THIS...! <br />
+
+
+To finally run KEGG decoder, let's go to the MAGs folder on the command line as follow and ensure that the newly uploaded "Alpha_MAG_56.Koala.txt" file is actually where we think it is:<br />
 
 ```{!, cache=TRUE}
 cd /home/jovyan/GCBS_data/KEGGdecoData/MAGs
+ls
 
 ```
+Fantastic!<br />
 
-Then, cp each file, by providing the path, to your current directory ( .) as follows:<br />
+Now, on to KEGGdecoder! <br />
+
+as always: 
+```{!, cache=TRUE}
+
+KEGG-decoder --help
+
+```
+will provide general information and additional execution options!<br />
+
+For our purposes we will run the following code: <br />
+
 
 ```{!, cache=TRUE}
-cp /home/jovyan/GCBS_data/seq_length.py .
-cp /home/jovyan/GCBS_data/summary_stats.sh .
-```
-List the contents of the directory and both files (.sh and .py) should be here now!<br />
+
+KEGG-decoder -i Alpha_MAG_56.Koala.txt -o Alpha_MAG_56.Koala.KEGGdecoder -v static
+
+``` 
+After a few seconds...<br />
+We should have .svg file in the directory!<br />
 
 ```{!, cache=TRUE}
 ls
-```
-If you are curious, check out the contents of the script e.g.: <br />
+``` 
+
+Again, from the top left folder icon, hover over the Alpha_MAG_56.Koala.svg file, right click for download to your computer then open it for inspection....<br />
+
+Great job!<br />
+
+You have now annotated a all genes in a genome and, by organizing the data at the level of metabolism in KEGG, you can now assess the genetic potential for various metabolic activities by this microbe!!! 👩🏽‍🔬 🧪 🧬 💻  - That's Science!
 
 
-```{!, cache=TRUE}
-less seq_length.py
-```
-"q" to exit view mode!<br />
 
-Briefly: Again, each sequence in a fasta file occupies two lines: top line contains a carrot followed by a name, second line is the actual sequence.... Thus, if we count the carrots in a fasta file, we have counted the number of sequences!<br />
 
-Here we use "grep" (Global Regular Expression Print) for that, certainly one of the most classic linux commands ever! 😎 💻 <br />
-
-Run it as follows: <br />
-
-Translation: [grep "&gt;"] = look for this regular expression "&gt;", here: [Alpha_MAG_56.fasta],  [-c]  just tally the count.<br />
-
-```{!, cache=TRUE}
-grep -c ">" Alpha_MAG_56.fasta 
-```
-
-Now we know how many actual sequences our file contains! <br />
-Note: MG contigs can be quite long- how long you ask?:<br />
-
-This command will print the length of each of the 102 sequences in Alpha_MAG_56.fasta :<br />
-
-```{!, cache=TRUE}
-python3 seq_length.py Alpha_MAG_56.fasta
-```
-note that the output is not stored (written to a file) but it is just regurgitated by python to the screen and we only have human eyes 😞 !<br />
-Fortunately, we can use stats 😄 !<br />
-
-Run the following code: <br />
-
-```{!, cache=TRUE}
-python3 seq_length.py Alpha_MAG_56.fasta | cut -f 2 | summary_stats.sh
-```
-our regurgitated sequence lengths have been separated from into a single numerical column, away from their names [cut -f2], and summarized by summary_stats.sh! 
-
-*March17_22:00: there is a bug in awk version (mawk?)... trouble shoot tomorrow.<br />
-
-Students: In the mean time get your own stats (sequence: count (n), length: median, min, max, etc) using this file: Length_of_each_seq.txt, generated as follows: <br />
-
-```{!, cache=TRUE}
-python3 seq_length.py Alpha_MAG_56.fasta | cut -f 2 > Length_of_each_seq.txt
-```
-
-# Takehome points: <br />
-i) You are now fully capable of providing a description of your initial sequence data (fasta file!)! <br />
+# Takehome points (summary): <br />
+Metabolic pathways from scratch: 
+i) use prokka to generate AA from nucleotide seqs <br />
+ii) upload .faa file to GhostKoala (binder --> your computer --> GhostKoala --> email --> Results (rename.txt) --> binder).
+iii) use the .txt file to run KEGG decoder- That's it! 😉 
 
 
 </pre>
