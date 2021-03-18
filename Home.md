@@ -211,6 +211,24 @@ Translation: [grep "&gt;"] = look for this regular expression "&gt;", here: [Alp
 grep -c ">" Alpha_MAG_56.fasta 
 ```
 
+Now we know how many actual sequences our file contains! <br />
+Note: MG contigs can be quite long- how long you ask?:<br />
+
+This command will print the length of each of the 102 sequences in Alpha_MAG_56.fasta :<br />
+
+```{!, cache=TRUE}
+python3 seq_length.py Alpha_MAG_56.fasta
+```
+note that the output is not stored (written to a file) but it is just regurgitated by python to the screen and we only have human eyes 😞!<br />
+Fortunately, we can use stats 😄!<br />
+
+Run the following code: <br />
+
+```{!, cache=TRUE}
+python3 seq_length.py Alpha_MAG_56.fasta | cut -f 2 | summary_stats.sh
+```
+our regurgitated sequence lengths have been separated from into a single numerical column, away from their names [cut -f2], and summarized by summary_stats.sh! 
+
 # Important points here!: <br />
 
 1) Every "metagenome file" here is actually predicted proteins from the metagenome rather than genes. <br />
