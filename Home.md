@@ -202,7 +202,9 @@ less seq_length.py
 Briefly: Again, each sequence in a fasta file occupies two lines: top line contains a carrot followed by a name, second line is the actual sequence.... Thus, if we count the carrots in a fasta file, we have counted the number of sequences!<br />
 
 Here we use "grep" (Global Regular Expression Print) for that, certainly one of the most classic linux commands ever! 😎 💻 <br />
+
 Run it as follows: <br />
+
 Translation: [grep "&gt;"] = look for this regular expression "&gt;", here: [Alpha_MAG_56.fasta],  [-c]  just tally the count.<br />
 
 ```{!, cache=TRUE}
