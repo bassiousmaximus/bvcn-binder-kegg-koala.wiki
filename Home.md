@@ -186,12 +186,28 @@ Then, cp each file, by providing the path, to your current directory ( .) as fol
 cp /home/jovyan/GCBS_data/seq_length.py .
 cp /home/jovyan/GCBS_data/summary_stats.sh .
 ```
-List the contents of the directory and both files (.sh and .py) should be here now!
+List the contents of the directory and both files (.sh and .py) should be here now!<br />
 
 ```{!, cache=TRUE}
 ls
 ```
+If you are curious, check out the contents of the script e.g.: <br />
 
+
+```{!, cache=TRUE}
+less seq_length.py
+```
+"q" to exit view mode!<br />
+
+Briefly: Again, each sequence in a fasta file occupies two lines: top line contains a carrot followed by a name, second line is the actual sequence.... Thus, if we count the carrots in a fasta file, we have counted the number of sequences!<br />
+
+Here we use "grep" (Global Regular Expression Print) for that, certainly one of the most classic linux commands ever! 😎 💻 <br />
+Run it as follows: <br />
+Translation: [grep "&gt;"] = look for this regular expression "&gt;", here: [Alpha_MAG_56.fasta],  [-c]  just tally the count.<br />
+
+```{!, cache=TRUE}
+grep -c ">" Alpha_MAG_56.fasta 
+```
 
 # Important points here!: <br />
 
