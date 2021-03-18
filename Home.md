@@ -131,7 +131,7 @@ ls ./*
 ```
  <br />
 
-# Important points to take note of here!: <br />
+# Important points here!: <br />
 
 1) Every "metagenome file" here is actually predicted proteins from the metagenome rather than genes. <br />
 
@@ -141,102 +141,7 @@ The sole exception is the MAG file: Alpha_MAG_56.fasta. (why you ask?: I didn't 
 
 **Now, for the MAG nucleotide file (Alpha_MAG_56.fasta), we will generate the AA file (.faa) and get annotations using KEGG Ghost Koala from scratch!** <br />
 
-#BIG PICTURE HERE: THE ANNOTATION FILE FOR EACH MG (.txt files) ARE WHAT WE NEED TO RUN PATHWAY PREDICTION USING KEGG DECODER!!!! <br />
-
-
-
-
-
-```{!}
-cd 
-```
-Look around [ie: "list" (ls) the contents]:
-```{!}
-ls
-```
-Now, navigate into the **Metagenome** directory to within the BLAST directory as before: <br />
-
-Can be done in one step: 
-
-```{!}
-cd BLAST/Metagenome/
-```
-
-or two steps:
-
-```{!}
-cd BLAST
-cd Metagenome
-```
-
-List the contents:
-```{!}
-ls
-```
-You should see two files here: "ChickenGutMG.fasta", sequences for all the DNA collected from chicken ceca, and "recA.fasta" which we copied over earlier! :chicken: <br />
-
-Now, build a BLAST database, as before:<br />
-
-Note: Keep in mind what changes below (input file name & your db's prefix):
-
-```{!}
-makeblastdb -in ChickenGutMG.fasta -dbtype nucl -out MGdb -max_file_sz 100000000 -parse_seqids
-```
-
--That was fast! (It almost always is, else, why use a computer... lol) <br />
-
-Please note we that, for human-reader purposes, we changed the db's to MGdb for "MetaGenome". <br />
-
-have a look:
-```{!}
-ls
-```
-
-Moving on to the alignment(s):<br />
-
-Take a second to understand what's changed this time around...
-
-```{!}
-tblastx -query recA.fasta -db MGdb -evalue 1e-60 -max_target_seqs 50 -outfmt "6 qseqid sseqid qlen length pident evalue bitscore qstart qend sstart send" -out MGBlast_RecA.txt
-```
-Cool! - do we see an output file?:
-
-```{!}
-ls
-```
-There it is!<br />
-
-Let's have a inside look:
-
-```{!}
-less MGBlast_RecA.txt
-```
-
-How many homologues do we have significant alignments against?<br />
-
-Given that we are working with a metagenome, does this result make sense?<br />
-
-Note: press "q" to exit view mode. <br />
-
-Clear your screen if you haven't already...
-
-```{!}
-clear
-```
-And... remember, all of your activity during the session is stored and may be accessed as follows:
-
-
-```{!}
-history
-```
-and cleared again...
-
-```{!}
-clear
-```
-
-**Final interpretation**: A RecA homologues are present in this metagenome!<br />
-
+# BIG PICTURE HERE: THE ANNOTATION FILE FOR EACH MG (.txt files) ARE WHAT WE NEED TO RUN PATHWAY PREDICTION USING KEGG DECODER!!!! <br />
 
 
 # Takehome points: <br />
