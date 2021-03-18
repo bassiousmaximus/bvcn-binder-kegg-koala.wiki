@@ -129,52 +129,21 @@ ls
 ```{!}
 ls ./*
 ```
+ <br />
+
+# Important points to take note of here!: <br />
+
+1) Every "metagenome file" here is actually predicted proteins from the metagenome rather than genes. <br />
+
+The sole exception is the MAG file: Alpha_MAG_56.fasta. (why you ask?: I didn't know how much data I could pre-load to binder, that is, adding the nucleotide fasta (largest files) and  amino acid fasta eats up storage space quickly!). Just know that for every AA file there is also a nucleic acid file from which the proteins were predicted!<br />
+
+2) Predicted protein files (.faa) are the input for KEGG annotation using a KOALA (examples coming up!). <br />
+
+# Now, for the MAG nucleotide file (Alpha_MAG_56.fasta), we will generate the AA file (.faa) and get annotations using KEGG Ghost Koala from scratch! BIG PICTURE HERE: THE ANNOTATION FILE FOR EACH MG (.txt files) ARE WHAT WE NEED TO RUN PATHWAY PREDICTION USING KEGG DECODER!!!! <br />
 
 
 
-Now, build a BLAST database:
 
-```{!}
-makeblastdb -in bin40.fasta -dbtype nucl -out Gdb -max_file_sz 100000000 -parse_seqids
-```
--That was fast!<br />
-
-Let's have a look at the output: <br />
-```{!}
-ls
-```
-Note that the "database" is split into different files that all start with "Gdb."
-
-Next, we can finally execute the BLAST command! <br />
-(which blast algorithm and why?)... <br />
-
-Also, this is you most complex command thus far. What do you think the options mean?
-
-```{!}
-tblastx -query recA.fasta -db Gdb -evalue 1e-60 -max_target_seqs 50 -outfmt "6 qseqid sseqid qlen length pident evalue bitscore qstart qend sstart send" -out GBlast_RecA.txt
-```
-The output is stored here: GBlast_RecA.txt <br />
-
-Let's have a look:
-```{!}
-ls
-less GBlast_RecA.txt
-```
-Note: pressing lowecase "q" will get you out of view mode.
-
-To interpret the output, we have to recall this: <br />
-
-qseqid sseqid qlen length **pident** **evalue** bitscore qstart qend sstart send<br />
-
-which matches to this:
-MG194538.1 gb|MPMQ01000015.1| 618 206 **76.214 1.98e-96** 346 1 618 24238 2362<br />
-
-**Final interpretation**: A RecA homologue is present in this genome!<br />
-
-
-# Using BLAST to find a gene within a Metagenome <br />
-
-Let's go back to the home directory with:
 
 ```{!}
 cd 
