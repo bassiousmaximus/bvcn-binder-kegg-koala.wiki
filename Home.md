@@ -28,13 +28,13 @@ Just click the launch/binder icon and enter a fully-functional UNIX working envi
 <details>
 <summary> Consolidating files according to data type in new directories </summary>
 <br>
-Understanding the process: Initial files and key steps: 
+Once in your home directory, change directories to /GCBS_data and list the files as follows: 
 <br><br>
 
 to enter the directory, type the following command.
 ```{!, cache=TRUE}
 ls
-cd BLAST
+cd GCBS_data/
 ls
 ```
 
