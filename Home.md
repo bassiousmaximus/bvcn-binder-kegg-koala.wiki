@@ -22,11 +22,11 @@ As before, we will get everyone on board with the proper software and data for t
 Just click the launch/binder icon and enter a fully-functional UNIX working environment! When ready, click on the $_Terminal icon to start a terminal window. This is your work environment, as before 💻  
 
 
-## 1. Let's get organized!
+## 1. Getting organized!
 
 
 <details>
-<summary> Predicting metabolic potential with genomic data! </summary>
+<summary> Consolidating files according to data type in new directories </summary>
 <br>
 Understanding the process: Initial files and key steps: 
 <br><br>
