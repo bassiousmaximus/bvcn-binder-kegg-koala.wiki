@@ -99,10 +99,38 @@ Make the following new directories (mkdir command):
 
 ```{!}
 mkdir MAGs
-mkdir MG
-mkdir Paired_MG_MT
+mkdir Ocean_MGs
+mkdir Gut_MGs
+mkdir Sponge_MG_MT
 ```
-You should see two files here: "bin40.fasta", a genome of a Gamma-proteobacterium that is a marine Sponge symbiont  :ocean: :microbe: , and "recA.fasta" which we copied over in the last step!<br />
+Next we will <br />
+i) move Alpha_MAG_56.fasta (a metagenome assembled genome!) into the MAGs direcotry <br />
+ii) move all ocean files and metagenomes to the Ocean_MGs directory <br />
+iii) move all Gut files and metagenomes to the Gut_MGs directory <br />
+and finally,<br />
+iv) move all Sponge files, metagenome and metatrascriptome to the Sponge_MG_MT directory<br />
+as follows: <br />
+
+```{!}
+mv Alpha_MAG_56.fasta MAGs
+mv *Sea* Ocean_MGs
+mv Pacific* Ocean_MGs
+mv SpongeM* Sponge_MG_MT
+mv *GutM* Gut_MGs
+```
+
+Now check that there are no "lost files" in the directory... they should all be in a folder:<br />
+
+```{!}
+ls
+```
+**Bonus BASH points**: list all files within all directories simultaneously: <br />
+
+```{!}
+ls ./*
+```
+
+
 
 Now, build a BLAST database:
 
