@@ -1,6 +1,6 @@
 # Welcome back to the GCBS 5086 Wikipage
 
-## Business for today *March 18th, 2021*<br />
+## Business for today *Feb 24th, 2022*<br />
 1) File/directory organization <br />
 2) Generating seq file summaries using python scripts <br />
 3) KEGG decoder “from the top”-Genomes <br />
